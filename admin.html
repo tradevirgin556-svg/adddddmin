@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Panel</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #03642b, #08b442);
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+  .login-box, .dashboard {
+    width: 90%;
+    max-width: 400px;
+    margin: 80px auto;
+    background: #fff;
+    color: #000;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  }
+  h2 {
+    text-align: center;
+    color: #03642b;
+  }
+  input, button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+  button {
+    background: #03642b;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #089432;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+  }
+  th {
+    background: #03642b;
+    color: #fff;
+  }
+  td input {
+    width: 70px;
+    text-align: center;
+  }
+  .logout {
+    text-align: center;
+    margin-top: 15px;
+  }
+  .logout button {
+    background: #d9534f;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="login-box" id="loginBox">
+  <h2>Admin Login</h2>
+  <input type="text" id="username" placeholder="Enter Admin Username">
+  <input type="password" id="password" placeholder="Enter Password">
+  <button onclick="login()">Login</button>
+  <p id="error" style="color:red; text-align:center;"></p>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="dashboard" id="dashboard" style="display:none;">
+  <h2>Admin Dashboard</h2>
+  <table>
+    <tr>
+      <th>User</th>
+      <th>Balance (UGX)</th>
+      <th>Edit</th>
+    </tr>
+    <tr>
+      <td>John</td>
+      <td><input type="number" value="12000" id="bal1"></td>
+      <td><button onclick="updateBalance('John','bal1')">Save</button></td>
+    </tr>
+    <tr>
+      <td>Mary</td>
+      <td><input type="number" value="45000" id="bal2"></td>
+      <td><button onclick="updateBalance('Mary','bal2')">Save</button></td>
+    </tr>
+    <tr>
+      <td>Peter</td>
+      <td><input type="number" value="8000" id="bal3"></td>
+      <td><button onclick="updateBalance('Peter','bal3')">Save</button></td>
+    </tr>
+  </table>
+
+  <div class="logout">
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<script>
+  const adminUser = "kwireza";
+  const adminPass = "lawrence";
+
+  function login() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+    if (user === adminUser && pass === adminPass) {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("dashboard").style.display = "block";
+    } else {
+      document.getElementById("error").textContent = "Invalid login details!";
+    }
+  }
+
+  function logout() {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+    document.getElementById("error").textContent = "";
+  }
+
+  function updateBalance(name, id) {
+    const newBalance = document.getElementById(id).value;
+    alert(name + "'s balance updated to UGX " + newBalance);
+  }
+</script>
+
+</body>
+</html>
